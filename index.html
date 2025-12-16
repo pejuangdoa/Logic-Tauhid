@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+     <meta charset="UTF-8">
+     <title>Smart Automatic Regulation System</title>
+     <style>
+          body {
+               font-family: monospace;
+               background: #0f172a;
+               color: #e5e7eb;
+               text-align: center;
+          }
+
+          .panel {
+               background: #020617;
+               padding: 20px;
+               margin: auto;
+               width: 360px;
+               border-radius: 10px;
+               box-shadow: 0 0 20px #38bdf8;
+          }
+
+          div {
+               margin: 8px 0;
+          }
+
+          .status {
+               margin-top: 15px;
+               color: #22c55e;
+               font-weight: bold;
+          }
+     </style>
+</head>
+
+<body>
+
+     <h1>Smart Automatic Regulation System</h1>
+     <p>Status sistem tubuh (simulasi 24h otomatis)</p>
+
+     <div class="panel">
+          <div>🌡️ Suhu Tubuh: <span id="temp"></span> °C</div>
+          <div>💨 Ventilasi: <span id="ventilation"></span></div>
+          <div>⚡ Energi (ATP): <span id="energy"></span></div>
+          <div>🍔 Food Stok: <span id="food"></span></div>
+          <div>💧 Air: <span id="water"></span></div>
+          <div>🫁 Oksigen: <span id="oxygen"></span></div>
+          <div>🦠 Ancaman: <span id="threat"></span></div>
+          <div class="status">🟢 SYSTEM RUNNING</div>
+     </div>
+
+     <script>function rand(min, max) {
+               return Math.floor(Math.random() * (max - min + 1)) + min;
+          }
+
+          let energy = 80;
+          let food = 100;
+          let water = 100;
+          let oxygen = 95;
+
+          function systemLoop() {
+               // SENSOR INPUT
+               let temperature = rand(35, 39);
+               let threatDetected = Math.random() < 0.1;
+
+               // REGULATION LOGIC
+               let ventilation = temperature > 37 ? "Aktif (Cooling)" : "Normal";
+
+               if (food > 0) {
+                    food -= 1;
+                    energy += 2; // convert to ATP
+               }
+
+               if (water > 0) water -= 0.5;
+               if (oxygen > 0) oxygen -= 0.3;
+
+               // SECURITY SYSTEM
+               let threatStatus = "Aman";
+               if (threatDetected) {
+                    threatStatus = "🦠 Malware detected → Quarantine";
+               }
+
+               // OUTPUT
+               document.getElementById("temp").textContent = temperature;
+               document.getElementById("ventilation").textContent = ventilation;
+               document.getElementById("energy").textContent = Math.min(energy, 100);
+               document.getElementById("food").textContent = food.toFixed(0);
+               document.getElementById("water").textContent = water.toFixed(0);
+               document.getElementById("oxygen").textContent = oxygen.toFixed(0);
+               document.getElementById("threat").textContent = threatStatus;
+
+               // FAIL SAFE
+               if (energy <= 0 || oxygen <= 0 || water <= 0) {
+                    document.body.innerHTML = "<h1>❌ SYSTEM FAILURE — TERMINATED</h1>";
+                    clearInterval(loop);
+               }
+          }
+
+          // NONSTOP 24H LOOP (simulasi)
+          let loop = setInterval(systemLoop, 1000);</script>
+</body>
+
+</html>
